@@ -424,6 +424,28 @@ table.ct{border-collapse:separate; border-spacing:0; width:100%; font-size:13px;
 .ct .cf{display:inline-flex; align-items:center; gap:4px; justify-content:flex-end}
 .ct td.sep,.ct th.sep{border-left:1px solid var(--line)}
 @media (max-width:520px){ .tabs button{padding:9px 14px 10px} }
+/* memory tab */
+:root{--m-0:#0072B2;--m-1:#D55E00;--m-2:#009E73;--m-3:#CC79A7;--m-4:#9a7a00;--ms-0:#5d6b82;--ms-1:#a0522d;--ms-2:#3d7a78;--ms-3:#7B5CD6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--m-0:#4C9BE8;--m-1:#FF8C42;--m-2:#2FCB9D;--m-3:#E59BC4;--m-4:#F0E442;--ms-0:#aab6cc;--ms-1:#e0956b;--ms-2:#7cc1bd;--ms-3:#A68BFF}}
+:root[data-theme="dark"]{--m-0:#4C9BE8;--m-1:#FF8C42;--m-2:#2FCB9D;--m-3:#E59BC4;--m-4:#F0E442;--ms-0:#aab6cc;--ms-1:#e0956b;--ms-2:#7cc1bd;--ms-3:#A68BFF}
+.mem-card{cursor:default}
+.mem-card:hover{border-color:var(--line)}
+.mem-card::before{background:var(--mc)}
+.mem-card .spark .od{stroke:var(--mc)} .mem-card .spark .area{fill:color-mix(in srgb,var(--mc) 12%,transparent)} .mem-card .spark .dot{fill:var(--mc)}
+.mem-card .c-stats{grid-template-columns:repeat(2,1fr)}
+.mnote2{font-size:12px; color:var(--muted); margin:2px 0 0}
+.mdir{display:inline-flex; align-items:center; gap:4px; font-size:12px; color:var(--muted); white-space:nowrap}
+.mbrief{background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:14px 16px; margin-bottom:12px; display:grid; gap:10px}
+.mbrief h3{margin:0; font-size:16px; font-weight:600}
+.mbrief .row{display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px}
+.mbrief .cnt{display:flex; flex-wrap:wrap; gap:6px 14px; font-size:13.5px}
+.mbrief .cnt span{display:inline-flex; align-items:center; gap:4px; white-space:nowrap}
+.mbrief .lines{font-size:13.5px; line-height:1.65}
+.mctl{display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; margin:0 0 10px}
+.mctl .lbl{font-size:12px; color:var(--muted); white-space:nowrap}
+.ct td.mst{color:var(--muted)}
+#mTable{min-width:720px}
+#mTable thead th{padding:7px 10px}
 </style>
 </head>
 <body>
@@ -447,6 +469,7 @@ table.ct{border-collapse:separate; border-spacing:0; width:100%; font-size:13px;
   <div class="tabs" role="tablist" aria-label="มุมมอง">
     <button type="button" role="tab" id="tab-overview" data-tab="overview" aria-controls="panel-overview" aria-selected="true"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1.5 12V8M5.5 12V3M9.5 12V6M13 12H1"/></svg>ภาพรวม</button>
     <button type="button" role="tab" id="tab-compare" data-tab="compare" aria-controls="panel-compare" aria-selected="false" tabindex="-1"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1.5 10l3-4 3 2.5 4-5.5"/><path d="M1.5 12.5h11"/></svg>เปรียบเทียบ</button>
+    <button type="button" role="tab" id="tab-memory" data-tab="memory" aria-controls="panel-memory" aria-selected="false" tabindex="-1"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2.5" y="3.5" width="9" height="7" rx="1"/><path d="M4.5 1.5v2M7 1.5v2M9.5 1.5v2M4.5 10.5v2M7 10.5v2M9.5 10.5v2"/></svg>หน่วยความจำ</button>
   </div>
   <p class="legend-note" id="legendNote" hidden>
     <span><svg class="ar up" viewBox="0 0 10 10"><path d="M5 1.5 9 8.5H1z"/></svg>ราคาขึ้น</span>
@@ -704,7 +727,7 @@ function drawChart(host,cfg){
     else if(e.key==='Escape')hide();
   });
 }
-const ro=new ResizeObserver(()=>{requestAnimationFrame(()=>{renderDetailChart();renderStockChart();cmpChart()})});
+const ro=new ResizeObserver(()=>{requestAnimationFrame(()=>{renderDetailChart();renderStockChart();cmpChart();memChart()})});
 let lastW={};
 function observe(host){ro.observe(host)}
 
@@ -924,11 +947,11 @@ function buildFooter(){
   let built='—';
   if(meta.built_at){const t=new Date(meta.built_at);if(!isNaN(t)){const b=new Date(t.getTime()+7*3600e3);const p=n=>String(n).padStart(2,'0');
     built=b.getUTCDate()+' '+TH_M[b.getUTCMonth()]+' '+(b.getUTCFullYear()+543)+' '+p(b.getUTCHours())+':'+p(b.getUTCMinutes())+' น.';}}
-  return '<footer><p>ข้อมูลราคาเช่ารายสัปดาห์: '+a+'</p><div class="row"><span>RunPod / Vast.ai: เก็บเองรายวัน</span><span>ราคาหุ้น: Yahoo Finance</span><span>สร้างข้อมูลเมื่อ: '+built+' (เวลาไทย)</span></div>'
+  return '<footer><p>ข้อมูลราคาเช่ารายสัปดาห์: '+a+'</p><div class="row"><span>RunPod / Vast.ai: เก็บเองรายวัน</span><span>ราคาหน่วยความจำ: DRAMeXchange (TrendForce) + Wayback Machine</span><span>ราคาหุ้น: Yahoo Finance</span><span>สร้างข้อมูลเมื่อ: '+built+' (เวลาไทย)</span></div>'
    +'<p>'+lns(['ประวัติรายสัปดาห์เริ่ม 17 พ.ย. 2568','แดชบอร์ดนี้แสดงข้อมูลเพื่อติดตามแนวโน้ม','ไม่ใช่คำแนะนำการลงทุนหรือการซื้อขาย'])+'</p></footer>';
 }
 
-function section(code,title,hint,body){return '<section class="panel"><header class="ph"><span class="code">'+code+'</span><h2>'+title+'</h2><span class="hint">'+hint.split('\n').map(x=>'<span class="ln">'+x+'</span>').join('')+'</span></header>'+body+'</section>'}
+function section(code,title,hint,body){return '<section class="panel"><header class="ph"><span class="code">'+code+'</span><h2>'+title+'</h2><span class="hint">'+hint.split('\n').map(x=>'<span class="ln">'+(code[0]==='M'?x.split(' ').map(w=>'<span class="nb">'+w+'</span>').join(' '):x)+'</span>').join('')+'</span></header>'+body+'</section>'}
 
 /* stale-data badge: tells the viewer the numbers may be old (system stopped / a source failed) */
 function staleCheck(lastWeek){
@@ -940,6 +963,8 @@ function staleCheck(lastWeek){
   if(!lastSnap||ageD(lastSnap)>2)msgs.push(['ราคารายวันค้าง','RunPod / Vast.ai ล่าสุด '+(lastSnap?fmtD(lastSnap):'ไม่มี')]);
   else if((meta.daily_latest_errors||[]).length)msgs.push(['ราคารายวันเก็บไม่ครบ','วันที่ '+fmtD(lastSnap)+' บางแหล่งดึงไม่ได้']);
   if(lastWeek&&ageD(lastWeek)>10)msgs.push(['ราคารายสัปดาห์ค้าง','GetDeploying ล่าสุดสัปดาห์ '+fmtD(lastWeek)]);
+  const mlast=memLatest();
+  if(D.memory&&(!mlast||ageD(mlast)>10))msgs.push(['ราคาหน่วยความจำค้าง','DRAMeXchange ล่าสุด '+(mlast?fmtD(mlast):'ไม่มี')]);
   if(!msgs.length){el.hidden=true;return}
   el.hidden=false;
   el.innerHTML='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11.5 10.5H.5z"/></svg>'+esc(msgs.length===1?msgs[0][0]:'ข้อมูลค้าง '+msgs.length+' จุด');
@@ -964,8 +989,9 @@ function render(){
    +section('A4','เทียบกับหุ้น','ดัชนีราคาเช่า GPU เทียบ NVDA / CRWV / NBIS / ORCL ปรับฐานเป็น 100',buildStock())
    +section('A5','ภาพรวมรายวัน','ข้อมูลเก็บเองจาก RunPod และ Vast.ai เพิ่งเริ่มสะสม',buildDaily())
    +'</div><div id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" tabindex="0" hidden>'+buildCompare()+'</div>'
+   +'<div id="panel-memory" role="tabpanel" aria-labelledby="tab-memory" tabindex="0" hidden>'+buildMemory()+'</div>'
    +buildFooter();
-  observe($('#dChart'));observe($('#sChart'));observe($('#cChart'));
+  observe($('#dChart'));observe($('#sChart'));observe($('#cChart'));if($('#mChart'))observe($('#mChart'));
   renderHeat();
   applyHash();
   setFocus(focus);
@@ -1435,7 +1461,7 @@ function writeHash(){
 function applyHash(){
   const h=(location.hash||'').replace(/^#/,'');if(!h)return;
   const o={};h.split('&').forEach(p=>{const i=p.indexOf('=');if(i>0){try{o[p.slice(0,i)]=decodeURIComponent(p.slice(i+1))}catch(e){}}});
-  if(o.tab==='compare'||o.tab==='overview')tab=o.tab;
+  if(o.tab==='compare'||o.tab==='overview'||o.tab==='memory')tab=o.tab;
   if(o.f&&D.derived[o.f])focus=o.f;
   if('m' in o)CS.m=o.m?o.m.split(',').filter(x=>D.derived[x]):[];
   if('s' in o)CS.s=o.s?o.s.split(',').filter(x=>CMP_STOCKS.indexOf(x)>=0):[];
@@ -1449,7 +1475,10 @@ function setTab(t){
   $$('.tabs [role="tab"]').forEach(b=>{const on=b.dataset.tab===t;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1});
   $('#panel-overview').hidden=t!=='overview';
   $('#panel-compare').hidden=t!=='compare';
-  if(t==='compare'){
+  $('#panel-memory').hidden=t!=='memory';
+  ['#gloss','#mguide','#legendNote'].forEach(s=>{const el=$(s);if(el)el.hidden=t==='memory'}); /* คำศัพท์ GPU ไม่เกี่ยวกับแท็บหน่วยความจำ */
+  if(t==='memory'){memRender()}
+  else if(t==='compare'){
     const rd=$('#railD');if(rd&&!rd.dataset.init){rd.dataset.init='1';rd.open=$('#panel-compare').clientWidth>=900}
     cmpRender();
   }else{renderDetailChart();renderStockChart();const hw=$('#hmWrap');if(hw&&!hw.dataset.sc){hw.scrollLeft=hw.scrollWidth;hw.dataset.sc='1'}}
@@ -1623,6 +1652,152 @@ document.addEventListener('click',e=>{
   if(t.closest('#cNone')){CS.m=[];cmpRender();return}
   if(t.closest('#cGoIdx')){CS.sc='idx';cmpRender();return}
   if(t.closest('#cReset')){CS.m=['b200','h200','h100','a100'];CS.s=[];CS.k='od';CS.sc='abs';CS.r=52;CS.o='od.d';cmpRender();return}
+});
+
+/* ---- memory tab (DRAMeXchange spot prices + memory makers) ---- */
+const MEM_COL=['var(--m-0)','var(--m-1)','var(--m-2)','var(--m-3)','var(--m-4)'];
+const MS_COL=['var(--ms-0)','var(--ms-1)','var(--ms-2)','var(--ms-3)'];
+const MS_DASH=['6 3','2 3','9 3 2 3','1 3.5'];
+const MEM_UNIT={dram:'/ชิป',gddr:'/ชิป',module:'/แผง',nand:'/หน่วย'};
+const MEMS={vis:null,r:52,sc:'log'};
+const nbs=t=>String(t).split(' ').filter(Boolean).map(w=>nb(w)).join(' ');
+const memOK=()=>!!(D&&D.memory&&D.memory.items&&D.memory.items.length);
+function memLatest(){if(!memOK())return null;let m=null;Object.values(D.memory.derived).forEach(d=>{if(!m||d.latest_date>m)m=d.latest_date});return m}
+const memItems=()=>D.memory.items;
+const memSyms=()=>Object.keys(D.memory.stocks||{});
+const msLabel=s=>(D.memory.stock_labels||{})[s]||s;
+function memCh(k,n){const d=D.memory.derived[k]||{};return {p:d['change_'+n+'w_pct'],gap:!!d['gap_'+n+'w'],base:d['base_'+n+'w_date']}}
+const gapTip=(k,n)=>{const c=memCh(k,n);return 'ช่วงนั้นข้อมูลย้อนหลังห่าง\nใช้ราคาวันที่ '+(c.base?fmtD(c.base):'—')+' เป็นฐาน\n(เป้าคือ '+n+' สัปดาห์ก่อนวันล่าสุด)\nตัวเลขเปลี่ยนแปลงจึงคลาดได้'};
+function memSpark(rows,col){
+  const W=220,H=52,p=3,v=rows.map(r=>r.avg),ok=v.filter(isN);
+  if(ok.length<2)return '<svg class="spark" viewBox="0 0 '+W+' '+H+'" aria-hidden="true"></svg>';
+  const lo=Math.min(...ok),hi=Math.max(...ok),n=v.length;
+  const x=i=>p+i*(W-2*p)/(n-1),y=t=>H-p-(t-lo)/(hi-lo||1)*(H-2*p);
+  const d=pathOf(v,x,y),area=d+'L'+x(n-1).toFixed(1)+' '+H+'L'+x(0).toFixed(1)+' '+H+'Z';
+  return '<svg class="spark" viewBox="0 0 '+W+' '+H+'" aria-hidden="true" focusable="false"><path class="area" d="'+area+'"/><path class="od" d="'+d+'"/><circle class="dot" cx="'+x(n-1).toFixed(1)+'" cy="'+y(v[n-1]).toFixed(1)+'" r="3.2"/></svg>';
+}
+function stkChange(sym,n){
+  const s=D.memory.stocks[sym];if(!s)return null;
+  const pts=(s.weekly||[]).concat(s.daily||[]).filter(r=>isN(r.close)).sort((a,b)=>a.date<b.date?-1:1);
+  if(pts.length<2)return null;
+  const last=pts[pts.length-1],tgt=dateMs(last.date)-n*7*dayMs;let base=null;pts.forEach(r=>{if(dateMs(r.date)<=tgt)base=r});
+  return base&&base.close?(last.close/base.close-1)*100:null;
+}
+function memDirWord(p){return !isN(p)?'—':Math.abs(p)<REG_TH?'ทรงตัว':p>0?'ราคาขึ้น':'ราคาลง'}
+
+function buildMemory(){
+  if(!memOK())return section('M1','ราคาหน่วยความจำ','ยังไม่มีข้อมูล','<div class="empty">ยังไม่มีข้อมูลราคาหน่วยความจำ</div>');
+  const items=memItems(),n=WIN_N,dv=k=>D.memory.derived[k];
+  if(!MEMS.vis){MEMS.vis={};items.forEach(it=>MEMS.vis[it.key]=true);memSyms().forEach(s=>MEMS.vis[s]=(s==='MU'||s==='000660.KS'))}
+  const P=items.map(it=>({it,p:memCh(it.key,n).p})).filter(o=>isN(o.p));
+  const up=P.filter(o=>o.p>=REG_TH),dn=P.filter(o=>o.p<=-REG_TH),fl=P.length-up.length-dn.length;
+  const srt=P.slice().sort((a,b)=>b.p-a.p);
+  const lines=[];
+  if(srt.length){
+    const t=srt[0],b=srt[srt.length-1];
+    if(t.p>=REG_TH)lines.push(nb('ขึ้นแรงสุดใน '+n+' สัปดาห์:')+' '+nb(esc(t.it.label)+' '+pct(t.p)));
+    if(b.p<=-REG_TH)lines.push(nb('ลงแรงสุดใน '+n+' สัปดาห์:')+' '+nb(esc(b.it.label)+' '+pct(b.p)));
+  }
+  const y1=items.map(it=>({it,p:memCh(it.key,52).p})).filter(o=>isN(o.p)).sort((a,b)=>b.p-a.p);
+  if(y1.length)lines.push(nb('เทียบปีก่อน (52 สัปดาห์):')+' '+y1.map(o=>nb(esc(o.it.label)+' '+pct(o.p,0))).join(nb(',')+' '));
+  const mk=memSyms().map(s=>({s,p:stkChange(s,n)})).filter(o=>isN(o.p));
+  if(mk.length)lines.push(nb('หุ้นผู้ผลิตใน '+n+' สัปดาห์:')+' '+mk.map(o=>nb(esc(msLabel(o.s))+' '+pct(o.p))).join(nb(',')+' '));
+  const ml=memLatest();
+  const brief='<div class="mbrief"><div class="row"><h3>'+nb('ราคาหน่วยความจำ ตลาด spot')+' '+nb('ใน '+n+' สัปดาห์')+'</h3>'
+    +'<div class="bk-seg" role="group" aria-label="ช่วงเปรียบเทียบ (ใช้ร่วมกันทั้งหน้า)">'+WINS.map(w=>'<button type="button" data-win="'+w+'" aria-pressed="'+(w===n)+'">'+nb(w+' สัปดาห์')+'</button>').join('')+'</div></div>'
+    +'<div class="cnt" aria-label="จำนวนรายการตามทิศทางราคา"><span>'+arrow(1)+'ราคาขึ้น '+up.length+'</span><span>'+arrow(-1)+'ราคาลง '+dn.length+'</span><span>'+arrow(0)+'ทรงตัว '+fl+'</span><span style="color:var(--muted)">จาก '+P.length+' รายการ</span></div>'
+    +'<div class="lines">'+lns(lines)+'</div>'
+    +'<p class="note">'+lns([nb('สรุปอัตโนมัติจากตัวเลข')+' '+nb('ไม่ใช่คำแนะนำซื้อขาย'),nb('ขยับไม่ถึง 2% = ทรงตัว'),ml?nb('ราคาล่าสุด '+fmtD(ml)):''])+'</p></div>';
+  const cards='<div class="grid" role="group" aria-label="การ์ดราคาหน่วยความจำ">'+items.map((it,i)=>{
+    const d=dv(it.key),wk=D.memory.weekly[it.key]||[],c=memCh(it.key,n),c52=memCh(it.key,52);
+    const rows=wk.filter(r=>dateMs(r.date)>=dateMs(d.latest_date)-52*7*dayMs);
+    return '<div class="card mem-card" style="--mc:'+MEM_COL[i%MEM_COL.length]+'" aria-label="'+attr(it.label+' ราคาล่าสุด '+usd(d.latest)+', '+n+' สัปดาห์ '+pct(c.p)+', 52 สัปดาห์ '+pct(c52.p))+'">'
+     +'<div class="c-head"><span class="c-name">'+esc(it.label)+'</span><span class="c-vram">'+(it.cadence==='daily'?'รายวัน':'รายสัปดาห์')+'</span><span class="sp"></span><span class="mdir">'+arrow(c.p)+memDirWord(c.p)+'</span></div>'
+     +'<p class="mnote2">'+nbs(esc(it.note||''))+'</p>'
+     +memSpark(rows)
+     +'<div class="c-price"><span class="cur">$</span><span class="big">'+px(d.latest)+'</span><span class="unit">'+(MEM_UNIT[it.group]||'')+'</span></div>'
+     +'<dl class="c-stats"><div><dt>'+n+' สัปดาห์</dt><dd>'+arrow(c.p)+pct(c.p)+(c.gap?'<span data-tip="'+attr(gapTip(it.key,n))+'" tabindex="0" style="display:inline-flex;margin-left:3px">'+WARN_ICON+'</span>':'')+'</dd></div>'
+     +'<div><dt>52 สัปดาห์</dt><dd>'+arrow(c52.p)+pct(c52.p,0)+(c52.gap?'<span data-tip="'+attr(gapTip(it.key,52))+'" tabindex="0" style="display:inline-flex;margin-left:3px">'+WARN_ICON+'</span>':'')+'</dd></div></dl>'
+     +'<div class="c-foot">'+nb('ล่าสุด '+fmtD(d.latest_date))+' · '+nb('มีข้อมูลตั้งแต่ '+fmtMY(d.first_date))+'</div></div>';
+  }).join('')+'</div>';
+  const chips=items.map((it,i)=>'<button type="button" class="chip'+(MEMS.vis[it.key]?'':' off')+'" data-mvis="'+attr(it.key)+'" aria-pressed="'+!!MEMS.vis[it.key]+'"><i class="sw" style="background:'+MEM_COL[i%MEM_COL.length]+'"></i>'+esc(it.label)+'</button>').join('')
+    +memSyms().map((s,i)=>'<button type="button" class="chip'+(MEMS.vis[s]?'':' off')+'" data-mvis="'+attr(s)+'" aria-pressed="'+!!MEMS.vis[s]+'">'+SWL(MS_COL[i%MS_COL.length],MS_DASH[i%MS_DASH.length])+esc(msLabel(s))+'</button>').join('');
+  const chart='<div class="detail"><div class="mctl"><span class="lbl">ช่วงเวลา</span><div class="seg" role="group" aria-label="ช่วงเวลา">'+[[26,'26 สัปดาห์'],[52,'52 สัปดาห์'],[0,'ทั้งหมด']].map(a=>'<button type="button" data-mr="'+a[0]+'" aria-pressed="'+(MEMS.r===a[0])+'">'+a[1]+'</button>').join('')+'</div>'
+    +'<span class="lbl">มาตราส่วน</span><div class="seg" role="group" aria-label="มาตราส่วน"><button type="button" data-msc="lin" aria-pressed="'+(MEMS.sc==='lin')+'">ปกติ</button><button type="button" data-msc="log" aria-pressed="'+(MEMS.sc==='log')+'">log</button></div></div>'
+    +'<div class="chips" role="group" aria-label="เลือกเส้นที่แสดง" style="margin-bottom:8px">'+chips+'</div>'
+    +'<div class="chartbox" id="mChart"></div><p class="note" id="mNote"></p></div>';
+  const cols=[4,13,26,52];
+  const table='<div class="scroll"><table class="ct" id="mTable"><thead><tr><th scope="col" class="l">รายการ</th><th scope="col">ล่าสุด</th><th scope="col">วันที่</th>'+cols.map(c=>'<th scope="col">เปลี่ยน<br>'+c+'w</th>').join('')+'</tr></thead><tbody id="mBody"></tbody></table></div>'
+    +'<p class="note">'+lns([nbs('ความเข้มสีน้ำเงินบอกขนาดการเปลี่ยนแปลง ลูกศรบอกทิศทาง'),nbs('ไอคอนเตือน = ข้อมูลย้อนหลังช่วงนั้นห่าง ใช้ราคาวันใกล้ที่สุดก่อนหน้าแทน'),nbs('แถวหุ้นใช้ราคาปิด Yahoo Finance ปรับตามการแตกพาร์ / ปันผล')])+'</p>';
+  const about='<p class="note">'+lns([
+    nbs('ราคา = Session Average จากตารางสาธารณะหน้าแรกของ DRAMeXchange (TrendForce) หน่วย USD'),
+    nbs('ชิป DRAM / GDDR คิดต่อชิป · แรมแผง (RDIMM) คิดต่อแผง · NAND คิดต่อหน่วยในตาราง wafer spot'),
+    nbs('ราคา spot = ตลาดซื้อขายทันที ปริมาณน้อย แต่ขยับก่อนราคาสัญญาหลายสัปดาห์'),
+    nbs('เก็บเองวันละครั้งตั้งแต่ 29 พ.ย. 2569 · ก่อนหน้านั้นมาจากภาพหน้าเว็บที่ Wayback Machine เก็บไว้ (ราวสัปดาห์ละครั้ง บางช่วงห่างกว่า)'),
+    nbs('วันที่ของราคา = วันที่ตารางอัปเดต ไม่ใช่วันที่ดึงข้อมูล · ตาราง RDIMM / GDDR / NAND อัปเดตสัปดาห์ละครั้ง'),
+    nbs('ราคา HBM (แรมในการ์ด AI) ไม่มีแหล่งสาธารณะ จึงไม่อยู่ในหน้านี้'),
+    'แสดงข้อมูลเพื่อติดตามแนวโน้ม ไม่ใช่คำแนะนำการลงทุน'])+'</p>';
+  return section('M1','ราคาหน่วยความจำ','ราคา spot ของชิปแรม แรมเซิร์ฟเวอร์ แรมการ์ดจอ และ NAND\nใช้ดูความตึงของซัพพลายชิปฝั่ง AI ควบคู่ราคาเช่า GPU',brief+cards)
+   +section('M2','กราฟดัชนีราคา','ปรับฐานเป็น 100 ที่สัปดาห์แรกที่ทุกเส้นที่เลือกมีข้อมูล\nเส้นประ = หุ้นผู้ผลิตหน่วยความจำ',chart)
+   +section('M3','ตารางเปรียบเทียบ','ราคาหน่วยความจำและหุ้นผู้ผลิต ในช่วง 4 / 13 / 26 / 52 สัปดาห์',table)
+   +section('M4','ที่มาของข้อมูล','แหล่งข้อมูลและข้อจำกัด',about);
+}
+const MEM_STALE_D=21; /* ราคาที่เก่ากว่า 21 วันจากจุดบนกราฟ = ไม่ลากเส้นต่อ (ช่วงข้อมูลย้อนหลังขาด) */
+function memAt(rows,dt,f){let v=null,o=null;for(let i=0;i<rows.length;i++){if(rows[i].date<=dt){if(isN(rows[i][f])){v=rows[i][f];o=rows[i].obs||rows[i].date}}else break}
+  return v!=null&&(dateMs(dt)-dateMs(o))/dayMs<=MEM_STALE_D?v:null}
+function memSeries(){
+  const items=memItems(),syms=memSyms();
+  let last=null;items.forEach(it=>{const d=D.memory.derived[it.key];if(!last||d.latest_date>last)last=d.latest_date});
+  let first=null;items.forEach(it=>{if(MEMS.vis[it.key]){const d=D.memory.derived[it.key].first_date;if(!first||d<first)first=d}});
+  if(!first)items.forEach(it=>{const d=D.memory.derived[it.key].first_date;if(!first||d<first)first=d});
+  const lastMs=dateMs(last),startMs=MEMS.r?Math.max(dateMs(first),lastMs-MEMS.r*7*dayMs):dateMs(first);
+  const dates=[];let t=lastMs;const lw=new Date(lastMs).getUTCDay();let mon=lastMs-((lw+6)%7)*dayMs;
+  if(mon!==lastMs)dates.push(last);
+  for(t=mon;t>=startMs-6*dayMs;t-=7*dayMs)dates.push(new Date(t).toISOString().slice(0,10));
+  dates.reverse();
+  const list=[];
+  items.forEach((it,i)=>list.push({id:it.key,label:it.label,color:MEM_COL[i%MEM_COL.length],w:2.3,abs:dates.map(d=>memAt(D.memory.weekly[it.key]||[],d,'avg'))}));
+  syms.forEach((s,i)=>{const st=D.memory.stocks[s];const pts=(st.weekly||[]).concat(st.daily||[]).sort((a,b)=>a.date<b.date?-1:1);
+    list.push({id:s,label:msLabel(s),color:MS_COL[i%MS_COL.length],dash:MS_DASH[i%MS_DASH.length],w:1.6,stock:1,abs:dates.map(d=>d<st.first_date?null:memAt(pts,d,'close'))})});
+  const on=list.filter(s=>MEMS.vis[s.id]);
+  let base=-1;for(let i=0;i<dates.length;i++){if(on.length&&on.every(s=>isN(s.abs[i])&&s.abs[i]>0)){base=i;break}}
+  list.forEach(s=>{let b=base>=0?s.abs[base]:null;if(!isN(b)){for(let j=0;j<s.abs.length;j++){if(isN(s.abs[j])&&s.abs[j]>0){b=s.abs[j];break}}}
+    s.idx=s.abs.map(v=>isN(v)&&isN(b)&&b>0?v/b*100:null)});
+  return {dates,list,base};
+}
+function memChart(){
+  if(!memOK())return;const host=$('#mChart');if(!host||!host.clientWidth)return;
+  const B=memSeries(),lg=MEMS.sc==='log';
+  const fI=v=>!isN(v)?'—':v>=1000?Math.round(v).toLocaleString('en-US'):v>=100?v.toFixed(0):v.toFixed(1);
+  const on=B.list.filter(s=>MEMS.vis[s.id]);
+  if(!on.length){host.innerHTML='<div class="empty">เลือกอย่างน้อยหนึ่งเส้น</div>';return}
+  drawChart(host,{dates:B.dates,ref:lg?2:100,sortTip:true,
+    yFmt:v=>lg?fI(Math.pow(10,v)):fI(v),aria:'ดัชนีราคาหน่วยความจำและหุ้นผู้ผลิต ฐาน 100',
+    series:B.list.map(s=>({on:!!MEMS.vis[s.id],label:s.label,color:s.color,w:s.w,dash:s.dash,values:lg?s.idx.map(v=>isN(v)&&v>0?Math.log10(v):null):s.idx,tipFmt:v=>!isN(v)?'—':fI(lg?Math.pow(10,v):v)}))});
+  const late=on.filter(s=>B.base<0||!isN(s.abs[0])).map(s=>s.label);
+  $('#mNote').innerHTML=lns([nbs(B.base>=0?'ฐาน = 100 ที่สัปดาห์ '+fmtD(B.dates[B.base]):'ไม่มีสัปดาห์ที่ทุกเส้นมีข้อมูลพร้อมกัน แต่ละเส้นใช้จุดแรกของตัวเองเป็นฐาน'),
+    lg?nbs('มาตราส่วน log: ระยะห่างเท่ากัน = เปลี่ยนเป็นสัดส่วนเท่ากัน (100→200 สูงเท่า 200→400)'):'',
+    nbs('บางรายการเริ่มมีข้อมูลทีหลัง (เช่น DDR5 / RDIMM) เส้นจะเริ่มเมื่อมีข้อมูล'),
+    nbs('เลื่อนเมาส์หรือกดลูกศรซ้ายขวาที่กราฟเพื่ออ่านค่า'),nbs('กราฟนี้ดูทิศทางร่วมกันเท่านั้น ไม่ได้บอกว่าตัวใดเป็นเหตุของตัวใด')]);
+}
+function memTable(){
+  const body=$('#mBody');if(!body)return;
+  const cols=[4,13,26,52],items=memItems(),syms=memSyms();
+  const rows=items.map((it,i)=>{const d=D.memory.derived[it.key];return {lbl:it.label,col:MEM_COL[i%MEM_COL.length],last:usd(d.latest)+'<small style="color:var(--muted)"> '+(MEM_UNIT[it.group]||'')+'</small>',date:fmtDs(d.latest_date),ch:cols.map(c=>memCh(it.key,c)),key:it.key,first:fmtMYs(d.first_date)}})
+    .concat(syms.map((s,i)=>{const st=D.memory.stocks[s],pts=(st.weekly||[]).concat(st.daily||[]).filter(r=>isN(r.close)).sort((a,b)=>a.date<b.date?-1:1),l=pts[pts.length-1];
+      return {lbl:msLabel(s),sub:s,col:MS_COL[i%MS_COL.length],stock:1,last:l?l.close.toLocaleString('en-US',{maximumFractionDigits:2}):'—',date:l?fmtDs(l.date):'—',ch:cols.map(c=>({p:stkChange(s,c)})),first:fmtMYs(st.first_date)}}));
+  const mx=cols.map((c,j)=>Math.max(0,...rows.map(r=>isN(r.ch[j].p)?Math.abs(r.ch[j].p):0)));
+  const shade=(c,max,r,n)=>{const v=c.p,a=isN(v)&&max>0?Math.min(1,Math.abs(v)/max):0;return '<span class="shade" style="background:color-mix(in srgb,var(--accent) '+Math.round(a*34)+'%,transparent)">'+arrow(v)+pct(v)+'</span>'+(c.gap?'<span data-tip="'+attr(gapTip(r.key,n))+'" tabindex="0" style="display:inline-flex;margin-left:3px">'+WARN_ICON+'</span>':'')};
+  body.innerHTML=rows.map((r,ri)=>'<tr'+(r.stock&&!rows[ri-1].stock?' style="border-top:2px solid var(--line)"':'')+'><td class="l" style="white-space:nowrap">'+(r.stock?'<span style="display:inline-block;width:16px;height:6px;margin-right:6px;vertical-align:middle">'+SWL(r.col,MS_DASH[(ri-items.length)%MS_DASH.length]).replace('<svg ','<svg width="16" height="6" ')+'</span>':'<i class="sw" style="display:inline-block;width:9px;height:9px;border-radius:50%;background:'+r.col+';margin-right:6px"></i>')+esc(r.lbl)+(r.sub?' <span class="mono" style="font-size:11px;color:var(--muted)">'+esc(r.sub)+'</span>':'')+'</td>'
+    +'<td><b>'+r.last+'</b></td><td class="mst">'+esc(r.date)+'</td>'+r.ch.map((c,j)=>'<td>'+shade(c,mx[j],r,cols[j])+'</td>').join('')+'</tr>').join('');
+}
+function memRender(){if(!memOK())return;memChart();memTable()}
+document.addEventListener('click',e=>{
+  if(!D||!$('#panel-memory')||!$('#panel-memory').contains(e.target))return;
+  let c;
+  if(c=e.target.closest('[data-mvis]')){const k=c.dataset.mvis;MEMS.vis[k]=!MEMS.vis[k];c.classList.toggle('off',!MEMS.vis[k]);c.setAttribute('aria-pressed',String(!!MEMS.vis[k]));memChart();return}
+  if(c=e.target.closest('[data-mr]')){MEMS.r=+c.dataset.mr;$$('[data-mr]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.mr===MEMS.r)));memChart();return}
+  if(c=e.target.closest('[data-msc]')){MEMS.sc=c.dataset.msc;$$('[data-msc]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.msc===MEMS.sc)));memChart();return}
 });
 
 /* delegated clicks */

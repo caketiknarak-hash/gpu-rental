@@ -6,6 +6,7 @@ from datetime import datetime, timezone, timedelta
 
 WEEKLY_MAX_AGE_DAYS = 10
 DAILY_MAX_AGE_DAYS = 2
+MEMORY_MAX_AGE_DAYS = 10  # spot market closes for holidays (Lunar New Year can be a week)
 
 def main():
     problems = []
@@ -20,7 +21,14 @@ def main():
         if d.get("errors"):
             problems.append(f"daily snapshot {today} has errors: {d['errors']}")
     with io.open(os.path.join("site", "gpu_data.json"), encoding="utf-8") as f:
-        meta = json.load(f)["meta"]
+        full = json.load(f)
+    meta = full["meta"]
+    mem = full.get("memory") or {}
+    mdates = [d["latest_date"] for d in (mem.get("derived") or {}).values()]
+    if not mdates:
+        problems.append("memory prices missing")
+    elif now - datetime.strptime(max(mdates), "%Y-%m-%d").replace(tzinfo=timezone.utc) > timedelta(days=MEMORY_MAX_AGE_DAYS):
+        problems.append(f"memory prices stale: latest {max(mdates)}")
     if meta.get("weekly_source_status") != "downloaded":
         problems.append(f"GetDeploying weekly CSV not downloaded (status={meta.get('weekly_source_status')})")
     last_week = datetime.strptime(meta["weekly_range"][1], "%Y-%m-%d").replace(tzinfo=timezone.utc)

@@ -74,3 +74,10 @@ MODELS = {
 
 STOCKS = ["NVDA", "CRWV", "NBIS", "ORCL"]
 STOCK_START = "2024-07-01"
+
+# Memory makers shown on the Memory tab (yfinance symbols -> short label on the page)
+MEM_STOCKS = {"MU": "Micron", "000660.KS": "SK Hynix", "005930.KS": "Samsung", "SNDK": "SanDisk"}
+MEM_STOCK_START = "2024-01-01"
+
+# listed after the requested start date: a late first date is expected, not a truncated download
+LATE_LISTING = {"CRWV": "2025-03", "NBIS": "2024-10", "SNDK": "2025-02"}

@@ -6,7 +6,8 @@ import io, json, math, os, sys, glob, urllib.request
 from datetime import datetime, timezone
 import numpy as np
 import pandas as pd
-from models import MODELS, ATTRIBUTION, STOCKS, STOCK_START
+from models import MODELS, ATTRIBUTION, STOCKS, STOCK_START, MEM_STOCKS, MEM_STOCK_START, LATE_LISTING
+import memory_source
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, "data", "cache", "weekly.csv")
@@ -216,12 +217,12 @@ def daily_rows(snaps, key):
     return rows
 
 
-def fetch_stocks(warnings):
+def fetch_stocks(warnings, symbols=STOCKS, start=STOCK_START):
     import yfinance as yf
     out = {}
-    for t in STOCKS:
+    for t in symbols:
         try:
-            h = yf.download(t, start=STOCK_START, interval="1d", auto_adjust=True, progress=False)
+            h = yf.download(t, start=start, interval="1d", auto_adjust=True, progress=False)
             if h is None or h.empty:
                 warnings.append(f"stock {t}: empty")
                 continue
@@ -231,10 +232,10 @@ def fetch_stocks(warnings):
             c = c.dropna()
             c.index = pd.to_datetime(c.index).tz_localize(None)
             first = c.index[0]
-            if t not in ("CRWV", "NBIS") and first > pd.Timestamp(STOCK_START) + pd.Timedelta(days=10):
-                warnings.append(f"stock {t}: history starts {first.date()} (requested {STOCK_START}) - possibly truncated")
-            if t in ("CRWV", "NBIS"):
-                warnings.append(f"stock {t}: first date {first.date()} (late listing: CRWV 2025-03, NBIS 2024-10; expected)")
+            if t not in LATE_LISTING and first > pd.Timestamp(start) + pd.Timedelta(days=10):
+                warnings.append(f"stock {t}: history starts {first.date()} (requested {start}) - possibly truncated")
+            if t in LATE_LISTING and first > pd.Timestamp(start):
+                warnings.append(f"stock {t}: first date {first.date()} (late listing {LATE_LISTING[t]}; expected)")
             # weekly: close on/before each Monday
             mondays = pd.date_range(first - pd.Timedelta(days=first.weekday()), c.index[-1], freq="W-MON")
             wk = []
@@ -249,6 +250,75 @@ def fetch_stocks(warnings):
         except Exception as e:
             warnings.append(f"stock {t}: {e!r}")
     return out
+
+
+MEM_GAP_DAYS = 14  # base observation further than this before the target date -> change flagged as "gap"
+MEM_MAX_GAP_DAYS = 45  # further than this -> no change shown (the base is from another period)
+
+
+def mem_dir(pr):
+    if pr is None:
+        return None
+    if abs(pr) < REGIME_THRESHOLD_PCT:
+        return "flat"
+    return "up" if pr > 0 else "down"
+
+
+def build_memory(warnings):
+    """Memory spot prices (data/memory/history.csv) -> weekly series + changes per tracked item."""
+    hist = memory_source.load_history()
+    if not hist:
+        warnings.append("memory: no history.csv")
+        return None
+    df = pd.DataFrame(hist)
+    df["date"] = pd.to_datetime(df["date"])
+    df["avg"] = df["avg"].astype(float)
+    items, weekly, daily, derived = [], {}, {}, {}
+    for it in memory_source.MEM_ITEMS:
+        k = it["key"]
+        sub = df[df.key == k].sort_values("date")
+        if sub.empty:
+            warnings.append(f"memory {it['label']}: no rows")
+            continue
+        sub = sub.drop_duplicates("date", keep="last")
+        s = pd.Series(sub["avg"].values, index=sub["date"])
+        live = set(sub.loc[sub.source == "live", "date"])
+        first, last = s.index[0], s.index[-1]
+        mondays = pd.date_range(first + pd.Timedelta(days=(7 - first.weekday()) % 7), last, freq="W-MON")
+        wk = []
+        for mday in mondays:
+            v, ts = asof(s, mday)
+            if v is not None:
+                wk.append({"date": mday.strftime("%Y-%m-%d"), "avg": clean(v), "obs": ts.strftime("%Y-%m-%d")})
+        if not wk or wk[-1]["obs"] != last.strftime("%Y-%m-%d"):  # always end on the latest observation
+            wk.append({"date": last.strftime("%Y-%m-%d"), "avg": clean(s.iloc[-1]), "obs": last.strftime("%Y-%m-%d")})
+        weekly[k] = wk
+        dl = s[s.index > last - pd.Timedelta(days=120)]
+        daily[k] = [{"date": i.strftime("%Y-%m-%d"), "avg": clean(v), "live": i in live} for i, v in dl.items()]
+        d = {"first_date": first.strftime("%Y-%m-%d"), "latest_date": last.strftime("%Y-%m-%d"),
+             "latest": clean(s.iloc[-1]), "obs_count": int(len(s)), "live_count": len(live)}
+        for n in (4, 13, 26, 52):
+            tgt = last - pd.Timedelta(weeks=n)
+            base, bts = asof(s, tgt)
+            pr = pct(s.iloc[-1], base) if base is not None else None
+            if bts is not None and (tgt - bts).days > MEM_MAX_GAP_DAYS:
+                pr = None
+            d[f"change_{n}w_pct"] = clean(pr, 1)
+            d[f"base_{n}w_date"] = bts.strftime("%Y-%m-%d") if bts is not None else None
+            d[f"gap_{n}w"] = bool(bts is not None and (tgt - bts).days > MEM_GAP_DAYS)
+            d[f"dir_{n}w"] = mem_dir(pr)
+        derived[k] = d
+        items.append({**it, "table": sub["table"].iloc[-1], "item": sub["item"].iloc[-1]})
+    stocks = fetch_stocks(warnings, list(MEM_STOCKS), MEM_STOCK_START)
+    return {"items": items, "weekly": weekly, "daily": daily, "derived": derived,
+            "stocks": stocks, "stock_labels": MEM_STOCKS,
+            "attribution": memory_source.ATTRIBUTION,
+            "method": ("Price = Session Average of the public DRAMeXchange table (USD; chips per unit, modules per stick). "
+                       "Date = the table's own Last Update date. History before live collection comes from Wayback Machine "
+                       "snapshots of the same page (irregular, about weekly in 2024-2025). Weekly series = last observation "
+                       "on/before each Monday (obs = the observation date used). change_Nw = latest vs last observation "
+                       "on/before latest-N weeks; gap_Nw = that observation is more than " + str(MEM_GAP_DAYS) + " days older "
+                       "than the target; more than " + str(MEM_MAX_GAP_DAYS) + " days -> change_Nw = null. dir_Nw: |change| < " + str(REGIME_THRESHOLD_PCT) + " pct = flat, else up/down.")}
 
 
 def main():
@@ -271,6 +341,7 @@ def main():
         if derived[key]["min_provider_count_13w"] is not None and derived[key]["min_provider_count_13w"] < 5:
             warnings.append(f"{key}: fewer than 5 providers in some of last 13 weeks")
     stocks = fetch_stocks(warnings)
+    memory = build_memory(warnings)
     data = {
         "meta": {
             "built_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -293,7 +364,7 @@ def main():
             },
             "warnings": warnings,
         },
-        "weekly": weekly, "daily": daily, "stocks": stocks, "derived": derived,
+        "weekly": weekly, "daily": daily, "stocks": stocks, "derived": derived, "memory": memory,
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with io.open(OUT, "w", encoding="utf-8") as f:

@@ -8,7 +8,10 @@
 |---|---|
 | `models.py` | ตารางแมปโมเดลเดียวที่ใช้ทั้งโปรเจกต์ (GetDeploying slug / RunPod id / Vast gpu_name), ชื่อหุ้น, attribution |
 | `collect_daily.py` | ดึง RunPod + Vast.ai หนึ่งครั้ง -> `data/daily/YYYY-MM-DD.json` (วันที่ = UTC; รันซ้ำวันเดียวกันจะเขียนทับ) ถ้า source ไหนล้มจะบันทึก error ในไฟล์แล้วทำต่อ |
-| `build_data.py` | โหลด weekly.csv (cache ที่ `data/cache/`) + snapshot รายวัน + ราคาหุ้น (yfinance) -> `site/gpu_data.json` |
+| `build_data.py` | โหลด weekly.csv (cache ที่ `data/cache/`) + snapshot รายวัน + ราคาหุ้น (yfinance) + ราคาหน่วยความจำ -> `site/gpu_data.json` |
+| `memory_source.py` | ตัวแยกตารางราคาหน้าแรก DRAMeXchange + รายการที่แสดง (`MEM_ITEMS`) + อ่าน/เขียน `data/memory/history.csv` |
+| `collect_memory.py` | ดึงราคา spot หน่วยความจำวันนี้ -> `data/memory/history.csv` (วันที่ = วันที่ตารางอัปเดต) |
+| `backfill_memory.py` | ใช้ครั้งเดียว: สร้างประวัติย้อนหลังจากภาพหน้าเว็บใน Wayback Machine (cache ที่ `data/cache/wayback/`) |
 
 ## วิธีรัน
 
@@ -27,6 +30,8 @@ python build_data.py        # หลังเก็บข้อมูล หร�
 - RunPod public GraphQL `gpuTypes` (ราคา 0/null = ไม่มีขาย -> null)
 - Vast.ai marketplace (`dph_total / num_gpus` = ราคาต่อ GPU ต่อชั่วโมง)
 - ราคาหุ้น NVDA, CRWV, NBIS, ORCL จาก yfinance
+- ราคา spot หน่วยความจำ (DDR5 / DDR4 / DDR5 RDIMM / GDDR6 / NAND wafer) จากตารางสาธารณะหน้าแรก https://www.dramexchange.com/ (TrendForce) เก็บเองวันละครั้ง; ประวัติก่อนหน้านั้นจาก Wayback Machine (ราวสัปดาห์ละครั้ง บางช่วงห่างกว่า) — กราฟประวัติบนเว็บ TrendForce ต้องเป็นสมาชิก จึงไม่ใช้
+- ราคาหุ้นผู้ผลิตหน่วยความจำ MU, 000660.KS (SK Hynix), 005930.KS (Samsung), SNDK จาก yfinance
 
 ## ข้อควรระวัง
 
@@ -58,6 +63,6 @@ python build_data.py        # หลังเก็บข้อมูล หร�
 
 ## กันข้อมูลค้างเงียบ ๆ
 
-- `check_health.py` รันท้ายทุกรอบ ถ้าราคารายวันวันนี้ไม่มีหรือเก็บไม่ครบ, โหลดไฟล์ GetDeploying ไม่ได้, หรือข้อมูลรายสัปดาห์เก่าเกิน 10 วัน → งานจบเป็น "ล้มเหลว" แล้ว GitHub ส่งอีเมลแจ้ง
+- `check_health.py` รันท้ายทุกรอบ ถ้าราคารายวันวันนี้ไม่มีหรือเก็บไม่ครบ, โหลดไฟล์ GetDeploying ไม่ได้, ข้อมูลรายสัปดาห์เก่าเกิน 10 วัน, หรือราคาหน่วยความจำล่าสุดเก่าเกิน 10 วัน → งานจบเป็น "ล้มเหลว" แล้ว GitHub ส่งอีเมลแจ้ง
 - ข้อมูลที่เก็บได้ยังถูกบันทึกและขึ้นเว็บก่อนตรวจ
 - หน้าเว็บมีป้ายแดง "ข้อมูลค้าง" ข้างวันที่ เมื่อระบบไม่ได้อัปเดตเกิน 2 วัน, ราคารายวันเก่าเกิน 2 วันหรือเก็บไม่ครบ, หรือราคารายสัปดาห์เก่าเกิน 10 วัน (ชี้ที่ป้ายเพื่อดูรายละเอียด)
