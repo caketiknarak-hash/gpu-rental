@@ -1706,7 +1706,7 @@ function buildMemory(){
   const brief='<div class="mbrief"><div class="row"><h3>'+nb('ราคาหน่วยความจำ ตลาด spot')+' '+nb('ใน '+n+' สัปดาห์')+'</h3>'
     +'<div class="bk-seg" role="group" aria-label="ช่วงเปรียบเทียบ (ใช้ร่วมกันทั้งหน้า)">'+WINS.map(w=>'<button type="button" data-win="'+w+'" aria-pressed="'+(w===n)+'">'+nb(w+' สัปดาห์')+'</button>').join('')+'</div></div>'
     +'<div class="cnt" aria-label="จำนวนรายการตามทิศทางราคา"><span>'+arrow(1)+'ราคาขึ้น '+up.length+'</span><span>'+arrow(-1)+'ราคาลง '+dn.length+'</span><span>'+arrow(0)+'ทรงตัว '+fl+'</span><span style="color:var(--muted)">จาก '+P.length+' รายการ</span></div>'
-    +'<div class="lines">'+lns(lines)+'</div>'
+    +memAnalysis()
     +'<p class="note">'+lns([nb('สรุปอัตโนมัติจากตัวเลข')+' '+nb('ไม่ใช่คำแนะนำซื้อขาย'),nb('ขยับไม่ถึง 2% = ทรงตัว'),ml?nb('ราคาล่าสุด '+fmtD(ml)):''])+'</p></div>';
   const cards='<div class="grid" role="group" aria-label="การ์ดราคาหน่วยความจำ">'+items.map((it,i)=>{
     const d=dv(it.key),wk=D.memory.weekly[it.key]||[],c=memCh(it.key,n),c52=memCh(it.key,52);
@@ -1741,6 +1741,74 @@ function buildMemory(){
    +section('M2','กราฟดัชนีราคา','ปรับฐานเป็น 100 ที่สัปดาห์แรกที่ทุกเส้นที่เลือกมีข้อมูล\nเส้นประ = หุ้นผู้ผลิตหน่วยความจำ',chart)
    +section('M3','ตารางเปรียบเทียบ','ราคาหน่วยความจำและหุ้นผู้ผลิต ในช่วง 4 / 13 / 26 / 52 สัปดาห์',table)
    +section('M4','ที่มาของข้อมูล','แหล่งข้อมูลและข้อจำกัด',about);
+}
+/* ---- memory analysis: auto summary from numbers only (no advice, no forecast) ---- */
+const MEM_SEG={dram:'ชิป DRAM',module:'แรมเซิร์ฟเวอร์',gddr:'แรมการ์ดจอ',nand:'NAND'};
+function memPeak(k){
+  const pts=(D.memory.weekly[k]||[]).map(r=>({d:r.obs||r.date,v:r.avg})).concat((D.memory.daily[k]||[]).map(r=>({d:r.date,v:r.avg}))).filter(r=>isN(r.v));
+  if(!pts.length)return null;let mx=pts[0];pts.forEach(r=>{if(r.v>mx.v)mx=r});return mx;
+}
+function memWord(v){const a=Math.abs(v);return a<REG_TH?'ทรงตัว':v>0?(a>=8?'ขึ้นชัด':'ขึ้นเล็กน้อย'):(a>=8?'ลงชัด':'ลงเล็กน้อย')}
+function memAnalysis(){
+  const N=WIN_N,L=BK_LONG[N],items=memItems(),g1=[],g2=[],g3=[];
+  const nm=it=>nb(esc(it.label));
+  const P=items.map(it=>({it,p:memCh(it.key,N).p,pl:memCh(it.key,L).p,p4:memCh(it.key,4).p,p13:memCh(it.key,13).p}));
+  const ok=P.filter(o=>isN(o.p)),M=med(ok.map(o=>o.p));
+  /* 1 overall */
+  if(isN(M))g1.push(nb('ราคาแรมโดยรวม')+' '+nb(memWord(M))+' '+nb('(ค่ากลาง '+ok.length+' รายการ')+' '+dx(M)+' '+nb('ใน '+N+' สัปดาห์)'));
+  /* 2 segments: who moves with whom */
+  const segs={};ok.forEach(o=>{(segs[o.it.group]=segs[o.it.group]||[]).push(o)});
+  const sv=Object.keys(segs).map(g=>({g,p:med(segs[g].map(o=>o.p))}));
+  const upS=sv.filter(s=>s.p>=REG_TH),dnS=sv.filter(s=>s.p<=-REG_TH);
+  if(upS.length&&dnS.length){
+    g1.push(nb('ราคาแยกทาง:')+' '+upS.map(s=>nb(MEM_SEG[s.g]+' ขึ้น')).join(nb(',')+' ')+' '+nb('ขณะที่')+' '+dnS.map(s=>nb(MEM_SEG[s.g]+' ลง')).join(nb(',')+' '));
+  }else if(upS.length===sv.length&&sv.length)g1.push(nb('ทุกกลุ่มราคาขึ้นพร้อมกัน'));
+  else if(dnS.length===sv.length&&sv.length)g1.push(nb('ทุกกลุ่มราคาลงพร้อมกัน'));
+  /* DDR5 vs DDR4 (new vs old generation) */
+  const d5=P.find(o=>o.it.key.indexOf('ddr516gb')===0),d4=P.find(o=>o.it.key.indexOf('ddr416gb')===0);
+  if(d5&&d4&&isN(d5.p)&&isN(d4.p)&&(d5.p*d4.p<0||Math.abs(d5.p-d4.p)>=8))
+    g1.push(nb('DDR5')+' '+dx(d5.p)+' '+nb('เทียบ DDR4')+' '+dx(d4.p)+' '+nb(d5.p>d4.p?'รุ่นใหม่แรงกว่ารุ่นเก่า':'รุ่นเก่าแรงกว่ารุ่นใหม่'));
+  /* 3 distance from peak */
+  const pk=items.map(it=>{const p=memPeak(it.key),d=D.memory.derived[it.key];return p&&d?{it,off:(d.latest/p.v-1)*100,d:p.d}:null}).filter(Boolean);
+  const atPk=pk.filter(x=>x.off>-2),offPk=pk.filter(x=>x.off<=-2).sort((a,b)=>a.off-b.off);
+  if(atPk.length)g1.push(atPk.map(x=>nm(x.it)).join(nb(',')+' ')+' '+nb('อยู่ใกล้จุดสูงสุดเท่าที่มีข้อมูล'));
+  if(offPk.length)g1.push(nb('ต่ำกว่าจุดสูงสุด:')+' '+offPk.map(x=>'<span class="nb" data-tip="'+attr(x.it.label+'\nสูงสุด '+fmtD(x.d))+'">'+esc(x.it.label)+' '+dx(x.off,pct(x.off,0))+'</span>').join(nb(',')+' '));
+  /* 4 pace vs longer window (per-week speed of the median) */
+  const okL=P.filter(o=>isN(o.p)&&isN(o.pl)),Mn=med(okL.map(o=>o.p)),ML=med(okL.map(o=>o.pl));
+  if(isN(Mn)&&isN(ML)&&L){
+    const sp=Mn/N,lp=ML/L,cmp=nb('ช่วง '+N+' สัปดาห์ เฉลี่ย')+' '+dx(sp,pct(sp,2))+' '+nb('ต่อสัปดาห์')+' '+nb('เทียบ')+' '+dx(lp,pct(lp,2))+' '+nb('ในช่วง '+L+' สัปดาห์');
+    let w;
+    if(lp>0)w=sp<0?'ช่วงสั้นกลับทิศเป็นลง':sp/lp<0.5?'แรงขึ้นชะลอลง':sp/lp>1.5?'แรงขึ้นเร่งตัว':'ความเร็วใกล้เคียงช่วงยาว';
+    else if(lp<0)w=sp>0?'ช่วงสั้นกลับทิศเป็นขึ้น':sp/lp<0.5?'การลดลงชะลอลง':sp/lp>1.5?'การลดลงเร่งตัว':'ความเร็วใกล้เคียงช่วงยาว';
+    else w='ช่วงยาวทรงตัว';
+    g2.push(nb(w));g2.push(cmp);
+  }
+  /* 5 turning: 4w direction differs from 13w direction (both clear) */
+  const turn=P.filter(o=>isN(o.p4)&&isN(o.p13)&&Math.abs(o.p4)>=REG_TH&&Math.abs(o.p13)>=REG_TH&&o.p4*o.p13<0);
+  if(turn.length){
+    g2.push('<span class="ewcap">'+nb('เริ่มกลับทิศ '+turn.length+' รายการ')+'</span>');
+    turn.forEach(o=>g2.push(nm(o.it)+' '+nb('4 สัปดาห์')+' '+dx(o.p4)+' '+nb('แต่ 13 สัปดาห์')+' '+dx(o.p13)));
+    g2.push(nb('เป็นสัญญาณช่วงสั้น')+' '+nb('ยังไม่ใช่การยืนยัน'));
+  }else g2.push(nb('ภาพ 4 สัปดาห์ไปทางเดียวกับ 13 สัปดาห์')+' '+nb('ยังไม่เห็นการกลับทิศ'));
+  /* 6 vs memory stocks */
+  const sk=memSyms().map(s=>stkChange(s,N)).filter(isN),SM=med(sk);
+  if(isN(SM)&&isN(M)){
+    g3.push(nb('หุ้นผู้ผลิตแรม (ค่ากลาง '+sk.length+' ตัว)')+' '+dx(SM)+' '+nb('ใน '+N+' สัปดาห์'));
+    if(SM*M<0&&Math.abs(SM)>=REG_TH&&Math.abs(M)>=REG_TH)g3.push(nb('หุ้นกับราคาแรมไปคนละทาง'));
+    else if(Math.abs(SM-M)>=10)g3.push(nb('หุ้นกับราคาแรมไปทางเดียวกัน')+' '+nb('แต่ขยับแรงต่างกัน'));
+    else g3.push(nb('หุ้นกับราคาแรมไปทางเดียวกัน'));
+  }
+  /* 7 vs GPU rental (data-center median, same window) */
+  const G=med(DC.filter(k=>D.derived[k]).map(k=>win(k).p));
+  if(isN(G))g3.push(nb('ราคาเช่า GPU ดาต้าเซ็นเตอร์')+' '+dx(G)+' '+nb('ในช่วงเดียวกัน')+' '+nb((isN(M)&&Math.abs(G)>=REG_TH&&Math.abs(M)>=REG_TH)?(G*M>0?'ทิศเดียวกับราคาแรม':'สวนทางราคาแรม'):''));
+  /* 8 caveats */
+  const old=items.filter(it=>{const d=D.memory.derived[it.key];return d&&(dateMs(memLatest())-dateMs(d.latest_date))/dayMs>=7});
+  if(old.length)g3.push(old.map(nm).join(nb(',')+' ')+' '+nb('อัปเดตสัปดาห์ละครั้ง')+' '+nb('ตัวเลขล่าสุดอาจช้ากว่ารายการรายวัน'));
+  const gp=items.filter(it=>memCh(it.key,N).gap);
+  if(gp.length)g3.push(gp.map(nm).join(nb(',')+' ')+' '+nb('ข้อมูลฐานช่วงนั้นห่าง')+' '+nb('อ่านอย่างระวัง'));
+  const grp=(h,a)=>a.length?'<div class="bk-ag"><h3 class="bk-ah">'+h+'</h3>'+lns(a)+'</div>':'';
+  const h=grp('ราคาแรม',g1)+grp('จังหวะ',g2)+grp('เทียบหุ้นและ GPU',g3);
+  return h?'<div class="bk-an" role="group" aria-label="วิเคราะห์ราคาหน่วยความจำ ช่วง '+N+' สัปดาห์">'+h+'</div>':'';
 }
 const MEM_STALE_D=21; /* ราคาที่เก่ากว่า 21 วันจากจุดบนกราฟ = ไม่ลากเส้นต่อ (ช่วงข้อมูลย้อนหลังขาด) */
 function memAt(rows,dt,f){let v=null,o=null;for(let i=0;i<rows.length;i++){if(rows[i].date<=dt){if(isN(rows[i][f])){v=rows[i][f];o=rows[i].obs||rows[i].date}}else break}
