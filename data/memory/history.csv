@@ -3974,6 +3974,7 @@ date,table,key,item,avg,high,low,source
 2026-11-09,Wafer Spot Price,128gbtlc,128Gb TLC,9.967,15.0,8.0,wayback:20261116161613
 2026-11-16,Wafer Spot Price,128gbtlc,128Gb TLC,9.967,15.0,8.0,live
 2026-11-23,Wafer Spot Price,128gbtlc,128Gb TLC,9.967,15.0,8.0,live
+2026-11-30,Wafer Spot Price,128gbtlc,128Gb TLC,9.967,15.0,8.0,live
 2023-12-25,Wafer Spot Price,256gbtlc,256Gb TLC,1.557,1.7,1.5,wayback:20240101174452
 2024-01-01,Wafer Spot Price,256gbtlc,256Gb TLC,1.556,1.7,1.5,wayback:20240108173418
 2024-01-08,Wafer Spot Price,256gbtlc,256Gb TLC,1.556,1.7,1.5,wayback:20240115100710
@@ -4109,6 +4110,7 @@ date,table,key,item,avg,high,low,source
 2026-11-09,Wafer Spot Price,256gbtlc,256Gb TLC,18.142,20.0,16.8,wayback:20261116161613
 2026-11-16,Wafer Spot Price,256gbtlc,256Gb TLC,18.142,20.0,16.8,live
 2026-11-23,Wafer Spot Price,256gbtlc,256Gb TLC,18.142,20.0,16.8,live
+2026-11-30,Wafer Spot Price,256gbtlc,256Gb TLC,16.646,18.0,14.5,live
 2023-12-25,Wafer Spot Price,512gbtlc,512Gb TLC,3.128,3.25,3.0,wayback:20240101174452
 2024-01-01,Wafer Spot Price,512gbtlc,512Gb TLC,3.126,3.25,3.0,wayback:20240108173418
 2024-01-08,Wafer Spot Price,512gbtlc,512Gb TLC,3.117,3.25,3.0,wayback:20240115100710
@@ -4244,3 +4246,4 @@ date,table,key,item,avg,high,low,source
 2026-11-09,Wafer Spot Price,512gbtlc,512Gb TLC,14.267,19.0,12.0,wayback:20261116161613
 2026-11-16,Wafer Spot Price,512gbtlc,512Gb TLC,14.238,19.0,12.0,live
 2026-11-23,Wafer Spot Price,512gbtlc,512Gb TLC,13.786,19.0,11.8,live
+2026-11-30,Wafer Spot Price,512gbtlc,512Gb TLC,12.659,16.0,10.5,live
