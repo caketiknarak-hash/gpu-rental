@@ -285,6 +285,7 @@ date,table,key,item,avg,high,low,source
 2026-12-02,DRAM Spot Price,4gb512mx81600/1866,4Gb 512Mx8 1600/1866,13.765,22.5,9.15,live
 2026-12-03,DRAM Spot Price,4gb512mx81600/1866,4Gb 512Mx8 1600/1866,13.765,22.5,9.15,live
 2026-12-04,DRAM Spot Price,4gb512mx81600/1866,4Gb 512Mx8 1600/1866,13.765,22.5,9.15,live
+2026-12-07,DRAM Spot Price,4gb512mx81600/1866,4Gb 512Mx8 1600/1866,13.765,22.5,9.15,live
 2023-12-29,DRAM Spot Price,ddr416gb(1gx16)3200,DDR4 16Gb (1Gx16)3200,3.547,3.95,3.16,wayback:20240101174452
 2024-01-04,DRAM Spot Price,ddr416gb(1gx16)3200,DDR4 16Gb (1Gx16)3200,3.557,3.95,3.17,wayback:20240105021631
 2024-01-05,DRAM Spot Price,ddr416gb(1gx16)3200,DDR4 16Gb (1Gx16)3200,3.557,3.95,3.2,wayback:20240106211718
@@ -725,6 +726,7 @@ date,table,key,item,avg,high,low,source
 2026-12-02,DRAM Spot Price,ddr416gb(2gx8)3200,DDR4 16Gb (2Gx8) 3200,74.875,105.0,41.5,live
 2026-12-03,DRAM Spot Price,ddr416gb(2gx8)3200,DDR4 16Gb (2Gx8) 3200,73.875,104.0,41.0,live
 2026-12-04,DRAM Spot Price,ddr416gb(2gx8)3200,DDR4 16Gb (2Gx8) 3200,73.5,104.0,41.0,live
+2026-12-07,DRAM Spot Price,ddr416gb(2gx8)3200,DDR4 16Gb (2Gx8) 3200,73.25,102.0,40.5,live
 2025-11-13,DRAM Spot Price,ddr416gb(2gx8)ett,DDR4 16Gb (2Gx8) eTT,7.825,8.2,7.6,wayback:20251113053403
 2025-11-14,DRAM Spot Price,ddr416gb(2gx8)ett,DDR4 16Gb (2Gx8) eTT,7.913,8.3,7.6,wayback:20251114115632
 2025-11-21,DRAM Spot Price,ddr416gb(2gx8)ett,DDR4 16Gb (2Gx8) eTT,8.475,8.7,8.2,wayback:20251122001127
@@ -857,6 +859,7 @@ date,table,key,item,avg,high,low,source
 2026-12-02,DRAM Spot Price,ddr416gb(2gx8)ett,DDR4 16Gb (2Gx8) eTT,11.95,12.4,10.5,live
 2026-12-03,DRAM Spot Price,ddr416gb(2gx8)ett,DDR4 16Gb (2Gx8) eTT,11.8,12.3,10.5,live
 2026-12-04,DRAM Spot Price,ddr416gb(2gx8)ett,DDR4 16Gb (2Gx8) eTT,11.725,12.3,10.5,live
+2026-12-07,DRAM Spot Price,ddr416gb(2gx8)ett,DDR4 16Gb (2Gx8) eTT,11.625,12.0,10.2,live
 2023-12-29,DRAM Spot Price,ddr48gb(1gx8)3200,DDR4 8Gb (1Gx8) 3200,1.613,1.75,1.58,wayback:20240101174452
 2024-01-04,DRAM Spot Price,ddr48gb(1gx8)3200,DDR4 8Gb (1Gx8) 3200,1.631,1.83,1.6,wayback:20240105021631
 2024-01-05,DRAM Spot Price,ddr48gb(1gx8)3200,DDR4 8Gb (1Gx8) 3200,1.646,1.83,1.6,wayback:20240106211718
@@ -1143,6 +1146,7 @@ date,table,key,item,avg,high,low,source
 2026-12-02,DRAM Spot Price,ddr48gb(1gx8)3200,DDR4 8Gb (1Gx8) 3200,41.571,73.0,24.0,live
 2026-12-03,DRAM Spot Price,ddr48gb(1gx8)3200,DDR4 8Gb (1Gx8) 3200,41.196,73.0,24.0,live
 2026-12-04,DRAM Spot Price,ddr48gb(1gx8)3200,DDR4 8Gb (1Gx8) 3200,41.107,73.0,24.0,live
+2026-12-07,DRAM Spot Price,ddr48gb(1gx8)3200,DDR4 8Gb (1Gx8) 3200,41.018,72.0,24.0,live
 2023-12-29,DRAM Spot Price,ddr48gb(1gx8)ett,DDR4 8Gb (1Gx8) eTT,1.195,1.26,1.08,wayback:20240101174452
 2024-01-04,DRAM Spot Price,ddr48gb(1gx8)ett,DDR4 8Gb (1Gx8) eTT,1.218,1.35,1.06,wayback:20240105021631
 2024-01-05,DRAM Spot Price,ddr48gb(1gx8)ett,DDR4 8Gb (1Gx8) eTT,1.228,1.35,1.08,wayback:20240106211718
@@ -1295,6 +1299,7 @@ date,table,key,item,avg,high,low,source
 2026-12-02,DRAM Spot Price,ddr48gb(1gx8)ett,DDR4 8Gb (1Gx8) eTT,5.19,5.45,4.9,live
 2026-12-03,DRAM Spot Price,ddr48gb(1gx8)ett,DDR4 8Gb (1Gx8) eTT,5.13,5.4,4.85,live
 2026-12-04,DRAM Spot Price,ddr48gb(1gx8)ett,DDR4 8Gb (1Gx8) eTT,5.08,5.4,4.85,live
+2026-12-07,DRAM Spot Price,ddr48gb(1gx8)ett,DDR4 8Gb (1Gx8) eTT,5.03,5.3,4.8,live
 2023-12-29,DRAM Spot Price,ddr48gb(512mx16)3200,DDR4 8Gb (512Mx16) 3200,1.653,1.78,1.59,wayback:20240101174452
 2024-01-04,DRAM Spot Price,ddr48gb(512mx16)3200,DDR4 8Gb (512Mx16) 3200,1.692,1.8,1.6,wayback:20240105021631
 2024-01-05,DRAM Spot Price,ddr48gb(512mx16)3200,DDR4 8Gb (512Mx16) 3200,1.695,1.8,1.62,wayback:20240106211718
@@ -1715,6 +1720,7 @@ date,table,key,item,avg,high,low,source
 2026-12-02,DRAM Spot Price,ddr516gb(2gx8)4800/5600,DDR5 16Gb (2Gx8) 4800/5600,59.0,71.0,42.5,live
 2026-12-03,DRAM Spot Price,ddr516gb(2gx8)4800/5600,DDR5 16Gb (2Gx8) 4800/5600,58.3,71.0,42.0,live
 2026-12-04,DRAM Spot Price,ddr516gb(2gx8)4800/5600,DDR5 16Gb (2Gx8) 4800/5600,57.833,71.0,40.0,live
+2026-12-07,DRAM Spot Price,ddr516gb(2gx8)4800/5600,DDR5 16Gb (2Gx8) 4800/5600,57.1,70.0,39.0,live
 2025-11-13,DRAM Spot Price,ddr516gb(2gx8)ett,DDR5 16Gb (2Gx8) eTT,9.95,10.5,9.7,wayback:20251113053403
 2025-11-14,DRAM Spot Price,ddr516gb(2gx8)ett,DDR5 16Gb (2Gx8) eTT,10.1,10.6,9.7,wayback:20251114115632
 2025-11-21,DRAM Spot Price,ddr516gb(2gx8)ett,DDR5 16Gb (2Gx8) eTT,11.0,11.5,10.0,wayback:20251122001127
@@ -1847,6 +1853,7 @@ date,table,key,item,avg,high,low,source
 2026-12-02,DRAM Spot Price,ddr516gb(2gx8)ett,DDR5 16Gb (2Gx8) eTT,30.9,32.0,30.5,live
 2026-12-03,DRAM Spot Price,ddr516gb(2gx8)ett,DDR5 16Gb (2Gx8) eTT,30.85,32.0,30.5,live
 2026-12-04,DRAM Spot Price,ddr516gb(2gx8)ett,DDR5 16Gb (2Gx8) eTT,30.85,32.0,30.5,live
+2026-12-07,DRAM Spot Price,ddr516gb(2gx8)ett,DDR5 16Gb (2Gx8) eTT,30.85,32.0,30.5,live
 2023-12-29,Flash Spot Price,mlc32gb4gbx8,MLC 32Gb 4GBx8,2.071,3.0,1.9,wayback:20240101174452
 2024-01-04,Flash Spot Price,mlc32gb4gbx8,MLC 32Gb 4GBx8,2.071,3.0,1.9,wayback:20240105021631
 2024-01-05,Flash Spot Price,mlc32gb4gbx8,MLC 32Gb 4GBx8,2.071,3.0,1.9,wayback:20240106211718
@@ -2016,6 +2023,7 @@ date,table,key,item,avg,high,low,source
 2026-11-09,Flash Spot Price,mlc32gb4gbx8,MLC 32Gb 4GBx8,20.583,22.6,20.0,wayback:20261116161613
 2026-11-16,Flash Spot Price,mlc32gb4gbx8,MLC 32Gb 4GBx8,20.783,23.5,20.2,live
 2026-11-23,Flash Spot Price,mlc32gb4gbx8,MLC 32Gb 4GBx8,20.9,23.5,20.5,live
+2026-11-30,Flash Spot Price,mlc32gb4gbx8,MLC 32Gb 4GBx8,21.067,24.0,20.5,live
 2023-12-29,Flash Spot Price,mlc64gb8gbx8,MLC 64Gb 8GBx8,3.874,4.25,3.4,wayback:20240101174452
 2024-01-04,Flash Spot Price,mlc64gb8gbx8,MLC 64Gb 8GBx8,3.874,4.25,3.4,wayback:20240105021631
 2024-01-05,Flash Spot Price,mlc64gb8gbx8,MLC 64Gb 8GBx8,3.874,4.25,3.4,wayback:20240106211718
@@ -2185,6 +2193,7 @@ date,table,key,item,avg,high,low,source
 2026-11-09,Flash Spot Price,mlc64gb8gbx8,MLC 64Gb 8GBx8,44.174,56.0,41.5,wayback:20261116161613
 2026-11-16,Flash Spot Price,mlc64gb8gbx8,MLC 64Gb 8GBx8,44.578,56.0,42.0,live
 2026-11-23,Flash Spot Price,mlc64gb8gbx8,MLC 64Gb 8GBx8,44.713,56.0,42.0,live
+2026-11-30,Flash Spot Price,mlc64gb8gbx8,MLC 64Gb 8GBx8,44.902,55.0,42.0,live
 2023-12-29,Flash Spot Price,slc1gb128mbx8,SLC 1Gb 128MBx8,0.784,1.7,0.52,wayback:20240101174452
 2024-01-04,Flash Spot Price,slc1gb128mbx8,SLC 1Gb 128MBx8,0.789,1.7,0.52,wayback:20240105021631
 2024-01-05,Flash Spot Price,slc1gb128mbx8,SLC 1Gb 128MBx8,0.789,1.7,0.52,wayback:20240106211718
@@ -2354,6 +2363,7 @@ date,table,key,item,avg,high,low,source
 2026-11-09,Flash Spot Price,slc1gb128mbx8,SLC 1Gb 128MBx8,3.325,3.6,2.95,wayback:20261116161613
 2026-11-16,Flash Spot Price,slc1gb128mbx8,SLC 1Gb 128MBx8,3.323,3.65,2.9,live
 2026-11-23,Flash Spot Price,slc1gb128mbx8,SLC 1Gb 128MBx8,3.318,3.65,2.9,live
+2026-11-30,Flash Spot Price,slc1gb128mbx8,SLC 1Gb 128MBx8,3.338,3.65,2.9,live
 2023-12-29,Flash Spot Price,slc2gb256mbx8,SLC 2Gb 256MBx8,0.772,1.25,0.65,wayback:20240101174452
 2024-01-04,Flash Spot Price,slc2gb256mbx8,SLC 2Gb 256MBx8,0.777,1.25,0.65,wayback:20240105021631
 2024-01-05,Flash Spot Price,slc2gb256mbx8,SLC 2Gb 256MBx8,0.782,1.25,0.65,wayback:20240106211718
@@ -2523,6 +2533,7 @@ date,table,key,item,avg,high,low,source
 2026-11-09,Flash Spot Price,slc2gb256mbx8,SLC 2Gb 256MBx8,4.5,4.7,4.35,wayback:20261116161613
 2026-11-16,Flash Spot Price,slc2gb256mbx8,SLC 2Gb 256MBx8,4.55,4.75,4.4,live
 2026-11-23,Flash Spot Price,slc2gb256mbx8,SLC 2Gb 256MBx8,4.568,4.75,4.45,live
+2026-11-30,Flash Spot Price,slc2gb256mbx8,SLC 2Gb 256MBx8,4.595,4.75,4.45,live
 2024-01-01,GDDR Spot Price,gddr58gb,GDDR5  8Gb,3.393,4.0,1.3,wayback:20240101174452
 2024-01-08,GDDR Spot Price,gddr58gb,GDDR5  8Gb,3.367,4.5,1.5,wayback:20240115100710
 2024-01-15,GDDR Spot Price,gddr58gb,GDDR5  8Gb,3.485,5.0,3.1,wayback:20240122160818
@@ -2651,6 +2662,7 @@ date,table,key,item,avg,high,low,source
 2026-11-09,GDDR Spot Price,gddr58gb,GDDR5  8Gb,12.336,17.5,10.3,wayback:20261116161613
 2026-11-16,GDDR Spot Price,gddr58gb,GDDR5  8Gb,12.336,17.5,10.3,live
 2026-11-23,GDDR Spot Price,gddr58gb,GDDR5  8Gb,12.336,17.5,10.3,live
+2026-11-30,GDDR Spot Price,gddr58gb,GDDR5  8Gb,12.336,17.5,10.3,live
 2024-01-01,GDDR Spot Price,gddr68gb,GDDR6  8Gb,3.091,3.55,2.6,wayback:20240101174452
 2024-01-08,GDDR Spot Price,gddr68gb,GDDR6  8Gb,3.154,3.55,2.75,wayback:20240115100710
 2024-01-15,GDDR Spot Price,gddr68gb,GDDR6  8Gb,3.078,3.55,1.5,wayback:20240122160818
@@ -2779,6 +2791,7 @@ date,table,key,item,avg,high,low,source
 2026-11-09,GDDR Spot Price,gddr68gb,GDDR6  8Gb,12.538,18.0,10.3,wayback:20261116161613
 2026-11-16,GDDR Spot Price,gddr68gb,GDDR6  8Gb,12.538,18.0,10.3,live
 2026-11-23,GDDR Spot Price,gddr68gb,GDDR6  8Gb,12.562,18.0,10.5,live
+2026-11-30,GDDR Spot Price,gddr68gb,GDDR6  8Gb,12.562,18.0,10.5,live
 2024-10-07,Memory Card Price,microsd128gb,MicroSD 128GB,4.3,5.05,3.5,wayback:20241007170803
 2024-10-14,Memory Card Price,microsd128gb,MicroSD 128GB,4.3,5.05,3.5,wayback:20241023005654
 2024-10-21,Memory Card Price,microsd128gb,MicroSD 128GB,4.3,5.05,3.5,wayback:20241101030827
@@ -2875,6 +2888,7 @@ date,table,key,item,avg,high,low,source
 2026-11-09,Memory Card Price,microsd128gb,MicroSD 128GB,10.25,11.2,9.0,wayback:20261116161613
 2026-11-16,Memory Card Price,microsd128gb,MicroSD 128GB,10.0,11.0,8.9,live
 2026-11-23,Memory Card Price,microsd128gb,MicroSD 128GB,9.5,10.8,8.2,live
+2026-11-30,Memory Card Price,microsd128gb,MicroSD 128GB,9.1,10.5,7.8,live
 2024-10-07,Memory Card Price,microsd16gb,MicroSD 16GB,1.375,1.6,1.15,wayback:20241007170803
 2024-10-14,Memory Card Price,microsd16gb,MicroSD 16GB,1.355,1.6,1.1,wayback:20241023005654
 2024-10-21,Memory Card Price,microsd16gb,MicroSD 16GB,1.35,1.6,1.08,wayback:20241101030827
@@ -2971,6 +2985,7 @@ date,table,key,item,avg,high,low,source
 2026-11-09,Memory Card Price,microsd16gb,MicroSD 16GB,2.525,2.7,2.4,wayback:20261116161613
 2026-11-16,Memory Card Price,microsd16gb,MicroSD 16GB,2.45,2.6,2.3,live
 2026-11-23,Memory Card Price,microsd16gb,MicroSD 16GB,2.3,2.5,2.1,live
+2026-11-30,Memory Card Price,microsd16gb,MicroSD 16GB,2.2,2.5,1.95,live
 2023-12-29,Memory Card Price,microsd16gbc10/u1,MicroSD 16GB C10/U1,1.598,2.3,1.5,wayback:20240101174452
 2024-01-04,Memory Card Price,microsd16gbc10/u1,MicroSD 16GB C10/U1,1.598,2.3,1.5,wayback:20240105021631
 2024-01-05,Memory Card Price,microsd16gbc10/u1,MicroSD 16GB C10/U1,1.598,2.3,1.5,wayback:20240106211718
@@ -3213,6 +3228,7 @@ date,table,key,item,avg,high,low,source
 2026-11-09,Memory Card Price,microsd32gb,MicroSD 32GB,3.5,4.4,3.1,wayback:20261116161613
 2026-11-16,Memory Card Price,microsd32gb,MicroSD 32GB,3.4,4.4,3.0,live
 2026-11-23,Memory Card Price,microsd32gb,MicroSD 32GB,3.25,4.3,2.8,live
+2026-11-30,Memory Card Price,microsd32gb,MicroSD 32GB,3.1,4.2,2.5,live
 2023-12-29,Memory Card Price,microsd32gbc10/u1/u3,MicroSD 32GB C10/U1/U3,1.693,2.8,1.6,wayback:20240101174452
 2024-01-04,Memory Card Price,microsd32gbc10/u1/u3,MicroSD 32GB C10/U1/U3,1.696,2.8,1.6,wayback:20240105021631
 2024-01-05,Memory Card Price,microsd32gbc10/u1/u3,MicroSD 32GB C10/U1/U3,1.696,2.8,1.6,wayback:20240106211718
@@ -3455,6 +3471,7 @@ date,table,key,item,avg,high,low,source
 2026-11-09,Memory Card Price,microsd64gb,MicroSD 64GB,5.2,6.3,4.7,wayback:20261116161613
 2026-11-16,Memory Card Price,microsd64gb,MicroSD 64GB,5.05,6.2,4.5,live
 2026-11-23,Memory Card Price,microsd64gb,MicroSD 64GB,4.75,6.1,4.2,live
+2026-11-30,Memory Card Price,microsd64gb,MicroSD 64GB,4.55,5.9,3.9,live
 2024-01-01,Module Spot Price,ddr4rdimm16gb3200,DDR4 RDIMM 16GB 3200,43.5,45.0,43.0,wayback:20240101174452
 2024-01-08,Module Spot Price,ddr4rdimm16gb3200,DDR4 RDIMM 16GB 3200,46.0,48.0,45.0,wayback:20240115100710
 2024-01-15,Module Spot Price,ddr4rdimm16gb3200,DDR4 RDIMM 16GB 3200,46.5,48.0,45.0,wayback:20240122160818
@@ -3666,6 +3683,7 @@ date,table,key,item,avg,high,low,source
 2026-11-09,Module Spot Price,ddr4udimm16gb3200,DDR4 UDIMM 16GB 3200,164.158,185.0,156.0,wayback:20261116161613
 2026-11-16,Module Spot Price,ddr4udimm16gb3200,DDR4 UDIMM 16GB 3200,163.366,183.0,154.0,live
 2026-11-23,Module Spot Price,ddr4udimm16gb3200,DDR4 UDIMM 16GB 3200,163.059,183.0,154.0,live
+2026-11-30,Module Spot Price,ddr4udimm16gb3200,DDR4 UDIMM 16GB 3200,162.663,182.0,153.0,live
 2024-01-01,Module Spot Price,ddr4udimm8gb2666,DDR4 UDIMM 8GB 2666,14.113,16.2,11.9,wayback:20240101174452
 2024-01-08,Module Spot Price,ddr4udimm8gb2666,DDR4 UDIMM 8GB 2666,14.349,16.5,11.8,wayback:20240115100710
 2024-01-15,Module Spot Price,ddr4udimm8gb2666,DDR4 UDIMM 8GB 2666,14.477,17.0,11.8,wayback:20240122160818
@@ -3794,6 +3812,7 @@ date,table,key,item,avg,high,low,source
 2026-11-09,Module Spot Price,ddr5rdimm32gb4800/5600,DDR5 RDIMM 32GB 4800/5600,1950.0,2120.0,1830.0,wayback:20261116161613
 2026-11-16,Module Spot Price,ddr5rdimm32gb4800/5600,DDR5 RDIMM 32GB 4800/5600,1865.0,2000.0,1750.0,live
 2026-11-23,Module Spot Price,ddr5rdimm32gb4800/5600,DDR5 RDIMM 32GB 4800/5600,1645.0,1700.0,1580.0,live
+2026-11-30,Module Spot Price,ddr5rdimm32gb4800/5600,DDR5 RDIMM 32GB 4800/5600,1565.0,1650.0,1480.0,live
 2025-11-17,Module Spot Price,ddr5udimm16gb4800/5600,DDR5 UDIMM 16GB 4800/5600,100.5,145.0,90.0,wayback:20251129174927
 2025-11-24,Module Spot Price,ddr5udimm16gb4800/5600,DDR5 UDIMM 16GB 4800/5600,115.0,145.0,100.0,wayback:20251203200641
 2025-12-01,Module Spot Price,ddr5udimm16gb4800/5600,DDR5 UDIMM 16GB 4800/5600,117.5,145.0,105.0,wayback:20251209153143
@@ -3839,6 +3858,7 @@ date,table,key,item,avg,high,low,source
 2026-11-09,Module Spot Price,ddr5udimm16gb4800/5600,DDR5 UDIMM 16GB 4800/5600,245.0,278.0,228.0,wayback:20261116161613
 2026-11-16,Module Spot Price,ddr5udimm16gb4800/5600,DDR5 UDIMM 16GB 4800/5600,244.333,283.0,227.0,live
 2026-11-23,Module Spot Price,ddr5udimm16gb4800/5600,DDR5 UDIMM 16GB 4800/5600,244.333,283.0,228.0,live
+2026-11-30,Module Spot Price,ddr5udimm16gb4800/5600,DDR5 UDIMM 16GB 4800/5600,244.0,280.0,227.0,live
 2023-12-25,Wafer Spot Price,128gbtlc,128Gb TLC,1.397,1.5,1.35,wayback:20240101174452
 2024-01-01,Wafer Spot Price,128gbtlc,128Gb TLC,1.397,1.5,1.35,wayback:20240108173418
 2024-01-08,Wafer Spot Price,128gbtlc,128Gb TLC,1.397,1.5,1.35,wayback:20240115100710
