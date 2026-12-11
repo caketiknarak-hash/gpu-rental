@@ -1,0 +1,249 @@
+{
+ "captured_at": "2026-12-11T06:50:09+00:00",
+ "date": "2026-12-11",
+ "notes": {
+  "runpod": "api.runpod.io/graphql gpuTypes; USD per GPU-hour; price 0/null = not offered -> null. Headline = primary variant per model; others in runpod_variants.",
+  "vast": "console.vast.ai bundles; per-GPU = dph_total/num_gpus; each machine offer counted once; server cap 64/query so queried by price bisection. bid = interruptible."
+ },
+ "errors": [],
+ "warnings": [
+  "vast RTX 5090/bid: range (0.54,2000.0] num_gpus={'eq': 1} still capped at 64; possibly incomplete"
+ ],
+ "models": {
+  "b200": {
+   "runpod": {
+    "secure": 8.99,
+    "community": 5.98,
+    "secure_spot": null,
+    "community_spot": null
+   },
+   "runpod_variants": {},
+   "vast": {
+    "on_demand": {
+     "offer_count": 23,
+     "gpu_count": 73,
+     "min": 7.1401,
+     "p25": 7.4166,
+     "median": 8.1263,
+     "p75": 8.7508
+    },
+    "bid": {
+     "offer_count": 15,
+     "gpu_count": 43,
+     "min": 4.3764,
+     "p25": 5.9385,
+     "median": 7.5005,
+     "p75": 8.4393
+    }
+   }
+  },
+  "h200": {
+   "runpod": {
+    "secure": 5.29,
+    "community": 3.59,
+    "secure_spot": null,
+    "community_spot": null
+   },
+   "runpod_variants": {
+    "NVIDIA H200 NVL": {
+     "secure": 3.79,
+     "community": 0.5,
+     "secure_spot": null,
+     "community_spot": null
+    }
+   },
+   "vast": {
+    "on_demand": {
+     "offer_count": 62,
+     "gpu_count": 141,
+     "min": 3.2906,
+     "p25": 3.8752,
+     "median": 4.3871,
+     "p75": 4.7477
+    },
+    "bid": {
+     "offer_count": 49,
+     "gpu_count": 119,
+     "min": 0.9356,
+     "p25": 1.337,
+     "median": 2.0015,
+     "p75": 3.6678
+    }
+   }
+  },
+  "h100": {
+   "runpod": {
+    "secure": 4.39,
+    "community": 2.69,
+    "secure_spot": null,
+    "community_spot": null
+   },
+   "runpod_variants": {
+    "NVIDIA H100 PCIe": {
+     "secure": 2.89,
+     "community": 1.99,
+     "secure_spot": null,
+     "community_spot": null
+    },
+    "NVIDIA H100 NVL": {
+     "secure": 3.19,
+     "community": 2.59,
+     "secure_spot": null,
+     "community_spot": null
+    }
+   },
+   "vast": {
+    "on_demand": {
+     "offer_count": 42,
+     "gpu_count": 78,
+     "min": 1.7344,
+     "p25": 2.418,
+     "median": 3.2037,
+     "p75": 3.4013
+    },
+    "bid": {
+     "offer_count": 34,
+     "gpu_count": 67,
+     "min": 0.4951,
+     "p25": 0.9681,
+     "median": 1.9612,
+     "p75": 2.2632
+    }
+   }
+  },
+  "a100": {
+   "runpod": {
+    "secure": 2.19,
+    "community": 1.39,
+    "secure_spot": null,
+    "community_spot": null
+   },
+   "runpod_variants": {
+    "NVIDIA A100 80GB PCIe": {
+     "secure": 2.09,
+     "community": 1.19,
+     "secure_spot": null,
+     "community_spot": null
+    },
+    "NVIDIA A100-SXM4-40GB": {
+     "secure": null,
+     "community": 1.0,
+     "secure_spot": null,
+     "community_spot": null
+    }
+   },
+   "vast": {
+    "on_demand": {
+     "offer_count": 42,
+     "gpu_count": 80,
+     "min": 0.8689,
+     "p25": 1.0442,
+     "median": 1.1562,
+     "p75": 1.2525
+    },
+    "bid": {
+     "offer_count": 30,
+     "gpu_count": 56,
+     "min": 0.2022,
+     "p25": 0.6688,
+     "median": 0.8187,
+     "p75": 0.9196
+    }
+   }
+  },
+  "l40s": {
+   "runpod": {
+    "secure": 1.09,
+    "community": 0.79,
+    "secure_spot": null,
+    "community_spot": null
+   },
+   "runpod_variants": {},
+   "vast": {
+    "on_demand": {
+     "offer_count": 33,
+     "gpu_count": 93,
+     "min": 0.4289,
+     "p25": 0.467,
+     "median": 0.6689,
+     "p75": 0.788
+    },
+    "bid": {
+     "offer_count": 28,
+     "gpu_count": 85,
+     "min": 0.1822,
+     "p25": 0.3337,
+     "median": 0.4348,
+     "p75": 0.552
+    }
+   }
+  },
+  "rtx-5090": {
+   "runpod": {
+    "secure": 1.39,
+    "community": 0.69,
+    "secure_spot": null,
+    "community_spot": null
+   },
+   "runpod_variants": {},
+   "vast": {
+    "on_demand": {
+     "offer_count": 654,
+     "gpu_count": 1494,
+     "min": 0.1915,
+     "p25": 0.6016,
+     "median": 0.707,
+     "p75": 0.8539
+    },
+    "bid": {
+     "offer_count": 325,
+     "gpu_count": 817,
+     "min": 0.0946,
+     "p25": 0.4019,
+     "median": 0.4956,
+     "p75": 0.6016
+    }
+   }
+  },
+  "rtx-4090": {
+   "runpod": {
+    "secure": 0.89,
+    "community": 0.34,
+    "secure_spot": null,
+    "community_spot": null
+   },
+   "runpod_variants": {},
+   "vast": {
+    "on_demand": {
+     "offer_count": 573,
+     "gpu_count": 1523,
+     "min": 0.0681,
+     "p25": 0.4289,
+     "median": 0.4781,
+     "p75": 0.6006
+    },
+    "bid": {
+     "offer_count": 63,
+     "gpu_count": 245,
+     "min": 0.0548,
+     "p25": 0.29,
+     "median": 0.4011,
+     "p75": 0.4696
+    }
+   }
+  },
+  "mi300x": {
+   "runpod": {
+    "secure": 2.39,
+    "community": 0.5,
+    "secure_spot": null,
+    "community_spot": null
+   },
+   "runpod_variants": {},
+   "vast": {
+    "on_demand": null,
+    "bid": null
+   }
+  }
+ }
+}
