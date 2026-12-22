@@ -1354,7 +1354,7 @@ date,table,key,item,avg,high,low,source
 2026-12-17,DRAM Spot Price,ddr48gb(1gx8)ett,DDR4 8Gb (1Gx8) eTT,4.52,4.75,4.1,live
 2026-12-18,DRAM Spot Price,ddr48gb(1gx8)ett,DDR4 8Gb (1Gx8) eTT,4.46,4.7,4.1,live
 2026-12-21,DRAM Spot Price,ddr48gb(1gx8)ett,DDR4 8Gb (1Gx8) eTT,4.4,4.65,4.05,live
-2026-12-22,DRAM Spot Price,ddr48gb(1gx8)ett,DDR4 8Gb (1Gx8) eTT,4.35,4.5,4.0,live
+2026-12-22,DRAM Spot Price,ddr48gb(1gx8)ett,DDR4 8Gb (1Gx8) eTT,4.34,4.5,4.0,live
 2023-12-29,DRAM Spot Price,ddr48gb(512mx16)3200,DDR4 8Gb (512Mx16) 3200,1.653,1.78,1.59,wayback:20240101174452
 2024-01-04,DRAM Spot Price,ddr48gb(512mx16)3200,DDR4 8Gb (512Mx16) 3200,1.692,1.8,1.6,wayback:20240105021631
 2024-01-05,DRAM Spot Price,ddr48gb(512mx16)3200,DDR4 8Gb (512Mx16) 3200,1.695,1.8,1.62,wayback:20240106211718
