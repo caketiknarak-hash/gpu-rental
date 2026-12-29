@@ -756,7 +756,7 @@ date,table,key,item,avg,high,low,source
 2026-12-23,DRAM Spot Price,ddr416gb(2gx8)3200,DDR4 16Gb (2Gx8) 3200,65.5,94.0,37.0,live
 2026-12-24,DRAM Spot Price,ddr416gb(2gx8)3200,DDR4 16Gb (2Gx8) 3200,64.875,93.0,36.5,live
 2026-12-28,DRAM Spot Price,ddr416gb(2gx8)3200,DDR4 16Gb (2Gx8) 3200,64.5,93.0,36.0,live
-2026-12-29,DRAM Spot Price,ddr416gb(2gx8)3200,DDR4 16Gb (2Gx8) 3200,64.125,92.0,36.0,live
+2026-12-29,DRAM Spot Price,ddr416gb(2gx8)3200,DDR4 16Gb (2Gx8) 3200,63.625,92.0,36.0,live
 2025-11-13,DRAM Spot Price,ddr416gb(2gx8)ett,DDR4 16Gb (2Gx8) eTT,7.825,8.2,7.6,wayback:20251113053403
 2025-11-14,DRAM Spot Price,ddr416gb(2gx8)ett,DDR4 16Gb (2Gx8) eTT,7.913,8.3,7.6,wayback:20251114115632
 2025-11-21,DRAM Spot Price,ddr416gb(2gx8)ett,DDR4 16Gb (2Gx8) eTT,8.475,8.7,8.2,wayback:20251122001127
